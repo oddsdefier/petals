@@ -1,7 +1,15 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { encode } from '../src/url.ts'
 import { resolve } from 'node:path'
+
+const dist = process.argv[2] || 'dist'
+for (const name of ['petals', 'three', 'nunito']) {
+  const notice = 'licenses/' + name + '.txt'
+  const source = name === 'petals' ? 'LICENSE' : 'public/' + notice
+  assert.equal(await readFile(resolve(dist, notice), 'utf8'), await readFile(source, 'utf8'))
+}
 
 const browser = await chromium.launch()
 try {
@@ -13,7 +21,7 @@ try {
     requests.push(path)
     if (!path.startsWith(origin)) return route.abort()
     const asset = path.slice(origin.length).split('#')[0] || 'index.html'
-    return route.fulfill({ path: resolve(process.argv[2] || 'dist', asset) })
+    return route.fulfill({ path: resolve(dist, asset) })
   })
   await page.addInitScript(() => {
     Storage.prototype.setItem = () => {

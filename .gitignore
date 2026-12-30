@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+/dist/
+/dist-*/
+*.tsbuildinfo
+*.zip
+/clouds
+/tools/clouds
+
+# Keep browser checks, skip their screenshots and reports
+/review/*/
+/review/*.png
+/review/*.txt
+/review/*.md
+/coverage/
+/playwright-report/
+/test-results/
+
+# Local settings and logs
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
